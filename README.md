@@ -1,0 +1,1 @@
+Learning lean through [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/) and decided to give it a try for advent of code this year. My only rule is no AI to write code and questions are to be answered via [the documentation](https://lean-lang.org/doc/reference/latest/) so excuse some of my inefficient maneuvering of lean :)
