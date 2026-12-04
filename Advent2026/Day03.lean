@@ -29,15 +29,15 @@ def Pair.next (p : Pair) : Pair :=
 def getAllInitialPairs (points : List Point) (pairs : List Pair) : List Pair :=
   match points with
     | [] => []
-    | point :: rest => rest.map (fun p => { i:= point, j := p}) ++ getAllInitialPairs rest pairs
+    | point :: rest => rest.map ({ i:= point, j := ·}) ++ getAllInitialPairs rest pairs
 
 def loadTreesAsPoints (input: String) : List Point :=
   -- each row of input is a string representing the map for that row and the row index
   -- e.g., (.#..., 0)
   let rows := input.trimAscii.toString.splitOn "\n" |>.zipIdx
   let processRow (row : String × Nat) : List Point :=
-    let trees := row.fst.toList.zipIdx.filter fun s => s.fst.toString = "#"
-    trees.map fun t => { x := row.snd, y := t.snd }
+    let trees := row.fst.toList.zipIdx.filter (·.fst.toString = "#")
+    trees.map ({ x := row.snd, y := ·.snd })
   rows.map processRow |>.flatten
 
 def process (input : String) (pairFilter : Pair -> Bool) : Nat :=
