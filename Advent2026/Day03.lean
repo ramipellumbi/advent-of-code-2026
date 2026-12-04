@@ -36,8 +36,8 @@ def loadTreesAsPoints (input: String) : List Point :=
   -- e.g., (.#..., 0)
   let rows := input.trimAscii.toString.splitOn "\n" |>.zipIdx
   let processRow (row : String × Nat) : List Point :=
-    let trees := row.fst.toList.zipIdx.filter fun s => s.fst.toString = "#"
-    trees.map fun t => { x := row.snd, y := t.snd }
+  let trees := row.fst.toList.zipIdx.filter fun s => s.fst.toString = "#"
+  trees.map fun t => { x := row.snd, y := t.snd }
   rows.map processRow |>.flatten
 
 def process (input : String) (pairFilter : Pair -> Bool) : Nat :=
