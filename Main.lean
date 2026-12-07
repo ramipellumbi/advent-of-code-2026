@@ -19,6 +19,7 @@ def solvers : List (Nat × Solver) :=
     (3, ⟨Advent2026.Day03.part1, Advent2026.Day03.part2⟩),
     (4, ⟨Advent2026.Day04.part1, Advent2026.Day04.part2⟩),
     (5, ⟨Advent2026.Day05.part1, Advent2026.Day05.part2⟩),
+    (6, ⟨Advent2026.Day06.part1, Advent2026.Day06.part2⟩),
   ]
 
 def pad (n : Nat) : String :=
